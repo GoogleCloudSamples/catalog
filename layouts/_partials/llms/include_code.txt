@@ -1,9 +1,13 @@
 {{- /* Included code file as a fenced Markdown block. Params: path, lang. */ -}}
 {{- $filePath := .path -}}
 {{- $lang := .lang | default "text" -}}
-{{- if os.FileExists $filePath -}}
-  {{- $content := os.ReadFile $filePath -}}
-  {{- printf "```%s\n%s\n```" $lang $content | safeHTML -}}
+{{- if $filePath -}}
+  {{- if os.FileExists $filePath -}}
+    {{- $content := os.ReadFile $filePath -}}
+    {{- printf "```%s\n%s\n```" $lang $content | safeHTML -}}
+  {{- else -}}
+    {{- printf "Error: File not found at **%s**" $filePath | safeHTML -}}
+  {{- end -}}
 {{- else -}}
-  {{- printf "Error: File not found at **%s**" $filePath | safeHTML -}}
+  {{- "Error: No file path provided" | safeHTML -}}
 {{- end -}}
