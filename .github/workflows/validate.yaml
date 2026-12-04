@@ -83,7 +83,7 @@ jobs:
           mapfile -t files < <(git ls-files)
           set +e
           out="$("$(go env GOPATH)/bin/addlicense" -check \
-            -ignore 'content/docs/code/**' -ignore 'resources/**' "${files[@]}" 2>&1)"
+            -ignore 'content/docs/code/**' -ignore 'content/blog/code/**' -ignore 'resources/**' "${files[@]}" 2>&1)"
           rc=$?
           set -e
           if [[ ${rc} -eq 0 ]]; then
