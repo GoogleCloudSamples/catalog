@@ -85,9 +85,9 @@ out-of-range panics.*
 
 #### Prefer Buildpacks Over Custom Dockerfiles {#buildpacks-first}
 
-Build pure Python, Go, Node.js, and Java workloads with Google Cloud Buildpacks
-(`gcloud run jobs deploy --source=.`) rather than maintaining a custom
-`Dockerfile`.
+Build pure language workloads (such as Python, Go, Node.js, Java, .NET, Ruby,
+and PHP) with Google Cloud Buildpacks (`gcloud run jobs deploy --source=.`)
+rather than maintaining a custom `Dockerfile`.
 
 Add a custom `Dockerfile` only when the workload requires OS-level binaries or
 system libraries that Buildpacks do not bundle (such as headless browsers or
