@@ -572,7 +572,8 @@ enabled, rather than relaxing security settings to simplify the sample.
   `allAuthenticatedUsers` (for example, on a Cloud Run service, Cloud
   Storage bucket, or BigQuery dataset), or open network rules to
   `0.0.0.0/0`, unless public access is the specific use case the sample
-  demonstrates.
+  demonstrates. When creating a Cloud Storage bucket, enable uniform
+  bucket-level access and enforce public access prevention.
 * **Require authentication on data stores:** When creating a database or
   service that accepts credentials, require authentication rather than
   leaving the password blank or hard-coding a default password. Accept the
@@ -581,7 +582,10 @@ enabled, rather than relaxing security settings to simplify the sample.
 * **Grant least-privilege roles:** When a sample grants an IAM role, use
   the predefined role scoped to the operation (such as
   `roles/cloudkms.cryptoKeyEncrypterDecrypter`) rather than basic or
-  admin roles (`roles/owner`, `roles/editor`, or `roles/*Admin`).
+  admin roles (`roles/owner`, `roles/editor`, or `roles/*Admin`). When a
+  workload runs on Google Cloud (such as a Cloud Run job or service),
+  bind a dedicated user-managed service account rather than the default
+  Compute Engine service account.
 * **Keep transport security enabled:** Do not disable TLS certificate
   verification or encryption settings in client or resource configurations.
 
