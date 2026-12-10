@@ -8,14 +8,11 @@ def process_object(bucket_name: str, object_name: str) -> None:
         pass
     except exceptions.NotFound as err:
         print(
-            f"error: object '{object_name}' not found in bucket '{bucket_name}': {err.message}",
+            f"error: object '{object_name}' not found in bucket '{bucket_name}': {err}",
             file=sys.stderr,
         )
         raise
 
 
 if __name__ == "__main__":
-    try:
-        process_object("example-bucket", "input_file.txt")
-    except Exception:
-        raise SystemExit(1)
+    process_object("example-bucket", "input_file.txt")
